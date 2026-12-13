@@ -9,10 +9,8 @@ import useHeaderHeight from "@/hooks/useHeaderHeight";
 
 const links = [
   { id: "hero", label: "Головна" },
-  { id: "invitation", label: "Запрошення" },
-  { id: "countdown", label: "Відлік" },
-  { id: "schedule", label: "Розклад" },
-  { id: "location", label: "Локація" },
+  { id: "thanks", label: "Подяка" },
+  { id: "together", label: "Разом" },
   { id: "gallery", label: "Галерея" },
   { id: "social", label: "Контакти" }
 ];

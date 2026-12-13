@@ -44,6 +44,21 @@
   height: $height;
 }
 
+// Орнамент-роздільник у стилі вишивки. Колір задається через background-color.
+@mixin ornament-divider($width: 200px, $height: 28px) {
+  width: $width;
+  height: $height;
+  background-color: var(--clr-accent);
+  mask: url("@assets/images/ornament/divider.svg") center / contain no-repeat;
+}
+
+// Горизонтальна стрічка орнаменту, що повторюється по ширині.
+@mixin ornament-band($height: 16px) {
+  height: $height;
+  background-color: var(--clr-accent);
+  mask: url("@assets/images/ornament/band.svg") left center / auto 100% repeat-x;
+}
+
 @mixin font-face($font-name, $file-name, $font-weight: 400, $font-style: normal) {
   @font-face {
     font-family: $font-name;

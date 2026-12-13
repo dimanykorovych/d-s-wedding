@@ -1,18 +1,23 @@
 @use "@styles/abstracts" as *;
 
 :root {
+  --header-height: 80px;
   --container-width: 1240px;
   --container-padding: 20px;
 
-  --clr-bg: #fdfbf7;
-  --clr-bg-alt: #f9f7f2;
-  --clr-accent: #9e8bbf;
-  --clr-accent-dark: #7a6a9f;
-  --clr-accent-soft: #e6e1f2;
-  --clr-accent-mist: #f5f2fc;
-  --clr-text: #2d2a33;
+  /* Палітра «Вишивка»: льон, слива та ягідний акцент з орнаменту */
+  --clr-bg: #faf6ef;
+  --clr-bg-alt: #f2ebe0;
+  --clr-surface: #fffdf9;
+  --clr-accent: #7b5a9e;
+  --clr-accent-dark: #563c74;
+  --clr-accent-soft: #ddd0ec;
+  --clr-accent-mist: #f6f1fb;
+  --clr-berry: #b0466a;
+  --clr-text: #2b2330;
+  --clr-text-muted: #6b6070;
   --clr-text-alt: #fff;
-  --clr-border: #e6e1f2;
+  --clr-border: #e4d9cb;
   --clr-black: 0 0 0;
   --clr-white: 255 255 255;
 
@@ -38,11 +43,12 @@
   --line-height-normal: 1.7;
   --line-height-relaxed: 1.75;
 
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.14), 0 8px 24px rgba(15, 23, 42, 0.08);
-  --shadow-xl: 0 32px 80px rgba(15, 23, 42, 0.18), 0 12px 32px rgba(15, 23, 42, 0.1);
+  /* Теплі тіні під лляний фон */
+  --shadow-xs: 0 1px 2px rgba(74, 52, 40, 0.05);
+  --shadow-sm: 0 4px 12px rgba(74, 52, 40, 0.07), 0 2px 4px rgba(74, 52, 40, 0.04);
+  --shadow-md: 0 14px 36px rgba(74, 52, 40, 0.09), 0 4px 12px rgba(74, 52, 40, 0.05);
+  --shadow-lg: 0 24px 64px rgba(74, 52, 40, 0.13), 0 8px 24px rgba(74, 52, 40, 0.07);
+  --shadow-xl: 0 32px 80px rgba(74, 52, 40, 0.17), 0 12px 32px rgba(74, 52, 40, 0.09);
 
   --transition-base: 0.3s ease-in-out;
 

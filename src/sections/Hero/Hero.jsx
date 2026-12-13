@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import "./Hero.scss";
 
@@ -7,6 +7,8 @@ import heroBgWebp from "@assets/images/hero-bg.jpg?w=768;1280;1920&format=webp&q
 import heroBgJpg from "@assets/images/hero-bg.jpg?w=768;1280;1920&format=jpg&quality=85&as=srcset";
 
 const Hero = () => {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section className="hero" id="hero">
       <picture>
@@ -33,7 +35,7 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          Запрошення на весілля
+          Ми одружилися
         </motion.p>
         <motion.h1
           className="hero__title"
@@ -46,24 +48,32 @@ const Hero = () => {
           <span className="hero__name">Світлана</span>
         </motion.h1>
 
+        <motion.span
+          className="hero__ornament"
+          aria-hidden="true"
+          initial={{ opacity: 0, scaleX: 0.4 }}
+          animate={{ opacity: 1, scaleX: 1 }}
+          transition={{ duration: 1, delay: 0.8 }}
+        />
+
         <motion.p
           className="hero__date"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.45 }}
+          transition={{ duration: 1, delay: 0.6 }}
         >
           19 · 09 · 2026
         </motion.p>
       </div>
 
       <motion.a
-        href="#invitation"
+        href="#thanks"
         className="hero__more"
-        animate={{ y: [0, 6, 0] }}
+        animate={reduceMotion ? undefined : { y: [0, 6, 0] }}
         transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
       >
         <span className="hero__more-inner">
-          Детальніше
+          Гортайте
           <ChevronDown size={18} strokeWidth={1.5} />
         </span>
       </motion.a>

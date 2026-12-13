@@ -18,8 +18,9 @@
   }
 
   &--scrolled {
-    background-color: var(--clr-bg-alt);
-    box-shadow: 0 2px 12px rgb(var(--clr-black) / 0.1);
+    background-color: rgb(250 246 239 / 0.88);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--clr-border);
   }
 
   &__container {

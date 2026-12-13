@@ -3,12 +3,14 @@ import Header from "./components/Header/Header";
 import Countdown from "./sections/Countdown/Countdown";
 import Gallery from "./sections/Gallery/Gallery";
 import Hero from "./sections/Hero/Hero";
-import HowToGet from "./sections/HowToGet/HowToGet";
 import Invitation from "./sections/Invitation/Invitation";
-import Location from "./sections/Location/Location";
-import Schedule from "./sections/Schedule/Schedule";
 import Social from "./sections/Social/Social";
 
+/*
+ * Режим «Дякуємо» (після весілля).
+ * Секції запрошення — Schedule, Location, HowToGet — лишаються в src/sections
+ * і можуть бути повернені сюди за потреби.
+ */
 function App() {
   return (
     <div className="page">
@@ -17,9 +19,6 @@ function App() {
         <Hero />
         <Invitation />
         <Countdown />
-        <Schedule />
-        <Location />
-        <HowToGet />
         <Gallery />
         <Social />
       </main>

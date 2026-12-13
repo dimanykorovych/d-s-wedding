@@ -2,47 +2,74 @@
 
 .countdown {
   &__grid {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 840px;
     margin: 0 auto;
-    gap: 0;
-    max-width: 720px;
+
+    @include media-tablet {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
   }
 
   &__card {
-    flex: 1;
-    text-align: center;
-    padding: 24px 8px;
     position: relative;
+    text-align: center;
+    padding: 28px 8px 24px;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
 
-    &:not(:last-child)::after {
+    @include media-tablet {
+      padding: 40px 12px 32px;
+    }
+
+    // Маленький ромб-«стібок» над числом
+    &::before {
       content: "";
       position: absolute;
-      right: 0;
-      top: 30%;
-      bottom: 30%;
-      width: 1px;
-      background-color: var(--clr-border);
+      top: -6px;
+      left: 50%;
+      width: 11px;
+      height: 11px;
+      background: var(--clr-berry);
+      border: 3px solid var(--clr-bg-alt);
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    &:first-child {
+      background: var(--clr-accent-dark);
+      border-color: var(--clr-accent-dark);
+
+      .countdown__value {
+        color: var(--clr-text-alt);
+      }
+
+      .countdown__label {
+        color: var(--clr-accent-soft);
+      }
     }
   }
 
   &__value {
     font-family: var(--ff-serif);
-    font-weight: 400;
-    font-size: fluid(38, 64);
+    font-weight: 300;
+    font-size: fluid(44, 72);
     line-height: 1;
     color: var(--clr-accent-dark);
-    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 12px;
   }
 
   &__label {
     font-family: var(--ff-sans);
-    font-size: rem(10);
-    letter-spacing: 2.5px;
+    font-size: rem(11);
+    letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--clr-text);
-    opacity: 0.7;
+    color: var(--clr-text-muted);
 
     @include media-tablet {
       font-size: rem(12);

@@ -40,28 +40,30 @@ body {
 
   &__title {
     font-family: var(--ff-serif);
-    font-weight: 400;
-    font-style: italic;
-    font-size: rem(36);
-    line-height: 1.1;
-    color: var(--clr-text);
+    font-weight: 300;
+    font-size: rem(40);
+    line-height: 1.05;
+    color: var(--clr-accent-dark);
     text-align: center;
-    letter-spacing: 0.5px;
+    letter-spacing: -0.5px;
 
     @include media-tablet {
-      font-size: rem(48);
+      font-size: rem(56);
     }
     @include media-laptop {
-      font-size: rem(60);
+      font-size: rem(72);
     }
 
     &--gallery {
       display: flex;
       justify-content: center;
+      align-items: center;
+      gap: 0.25em;
     }
 
     &--icon {
-      color: var(--clr-accent);
+      font-size: 0.5em;
+      color: var(--clr-berry);
     }
   }
 
@@ -69,22 +71,31 @@ body {
     text-align: center;
     font-family: var(--ff-serif);
     font-style: italic;
-    color: var(--clr-text);
+    color: var(--clr-text-muted);
     font-size: rem(20);
     font-weight: 400;
-    margin-bottom: 50px;
+    max-width: 560px;
+    margin: 0 auto 48px;
 
     @include media-tablet {
-      margin-bottom: 80px;
+      font-size: rem(22);
+      margin-bottom: 72px;
     }
   }
 
   .section__divider {
-    @include size(48px, 1px);
-    background: var(--clr-accent);
-    opacity: 0.4;
-    margin: 20px auto 28px;
+    @include ornament-divider(160px, 22px);
+    margin: 22px auto 20px;
+
+    @include media-tablet {
+      @include ornament-divider(200px, 28px);
+    }
   }
+}
+
+.ornament-band {
+  @include ornament-band;
+  opacity: 0.55;
 }
 
 .btn {
@@ -100,7 +111,12 @@ body {
   line-height: 1;
   text-transform: uppercase;
   border-radius: var(--radius-full);
-  transition: all var(--transition-base);
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
   cursor: pointer;
 
   &--primary {
@@ -163,6 +179,25 @@ body {
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 ::selection {

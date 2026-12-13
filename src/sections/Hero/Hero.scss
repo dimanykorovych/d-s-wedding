@@ -25,8 +25,26 @@
   &__overlay {
     @include cover;
 
-    background-color: rgb(var(--clr-black) / 0.4);
+    background:
+      linear-gradient(
+        to top,
+        rgb(var(--clr-black) / 0.75) 0%,
+        rgb(var(--clr-black) / 0.35) 45%,
+        rgb(var(--clr-black) / 0) 70%
+      ),
+      linear-gradient(to bottom, rgb(var(--clr-black) / 0.35) 0%, rgb(var(--clr-black) / 0) 20%);
     z-index: var(--z-hero-overlay);
+
+    @include media-mobile {
+      background:
+        linear-gradient(
+          to right,
+          rgb(var(--clr-black) / 0.6) 0%,
+          rgb(var(--clr-black) / 0.25) 45%,
+          rgb(var(--clr-black) / 0) 70%
+        ),
+        linear-gradient(to bottom, rgb(var(--clr-black) / 0.35) 0%, rgb(var(--clr-black) / 0) 20%);
+    }
   }
 
   &__container {
@@ -51,15 +69,24 @@
     font-weight: 400;
     letter-spacing: 4px;
     text-transform: uppercase;
-    margin-bottom: 36px;
+    margin-bottom: 20px;
     color: var(--clr-accent-mist);
+
+    @include media-mobile {
+      margin-bottom: 36px;
+    }
   }
 
   &__title {
     @include flex-column;
 
     align-items: center;
-    margin-bottom: 48px;
+    margin-bottom: 24px;
+    text-shadow: 0 2px 16px rgb(var(--clr-black) / 0.35);
+
+    @include media-mobile {
+      margin-bottom: 48px;
+    }
   }
 
   &__amp {
@@ -68,10 +95,24 @@
 
   &__name {
     font-family: var(--ff-display);
-    font-size: fluid(64, 140);
+    font-size: fluid(56, 140);
     font-weight: 400;
     line-height: 1;
     color: var(--clr-accent-mist);
+  }
+
+  &__ornament {
+    @include ornament-divider(180px, 24px);
+
+    display: block;
+    background-color: var(--clr-accent-soft);
+    margin-bottom: 20px;
+
+    @include media-mobile {
+      margin-top: -16px;
+      margin-bottom: 28px;
+      mask-position: left center;
+    }
   }
 
   &__date {
@@ -79,8 +120,12 @@
     font-weight: 400;
     font-size: fluid(28, 40);
     letter-spacing: 4px;
-    margin-bottom: 42px;
+    margin-bottom: 28px;
     color: var(--clr-accent-mist);
+
+    @include media-mobile {
+      margin-bottom: 42px;
+    }
   }
 
   &__more {

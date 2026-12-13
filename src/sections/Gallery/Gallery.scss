@@ -6,7 +6,7 @@
     grid-template-columns: repeat(2, 1fr);
     grid-auto-rows: 160px;
     gap: 10px;
-    margin-bottom: 100px;
+    margin-bottom: 64px;
 
     @include media-tablet {
       grid-template-columns: repeat(3, 1fr);
@@ -23,8 +23,8 @@
   &__tile {
     position: relative;
     overflow: hidden;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
     background: var(--clr-bg-alt);
     cursor: zoom-in;
     padding: 0;
@@ -92,7 +92,7 @@
     background-position: center;
     background-repeat: no-repeat;
     overflow: hidden;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-sm);
     box-shadow: var(--shadow-md);
 
     &::before {
@@ -100,7 +100,7 @@
       position: absolute;
       inset: 0;
 
-      background-image: url("/src/assets/images/galery/g4.jpg");
+      background-image: var(--videos-bg);
       background-size: cover;
       background-position: center;
 

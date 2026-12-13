@@ -54,11 +54,11 @@ export default function Gallery() {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          Ми
+          Наш день
           <BiSolidHeart className="section__title--icon" />
         </motion.h2>
         <div className="section__divider" />
-        <p className="section__subtitle">Моменти, які надихають нас на цей день</p>
+        <p className="section__subtitle">Найтепліші моменти 19 вересня</p>
 
         <div className="gallery__grid">
           {photos.map((photo, i) => (
@@ -86,7 +86,7 @@ export default function Gallery() {
 
         <div className="section__divider" />
 
-        <div className="gallery__videos">
+        <div className="gallery__videos" style={{ "--videos-bg": `url(${g4})` }}>
           {videos.map(({ src, poster }, i) => (
             <motion.div
               key={i}

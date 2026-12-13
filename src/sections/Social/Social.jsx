@@ -79,7 +79,9 @@ const Social = () => {
           Контакти
         </motion.h2>
         <div className="section__divider" />
-        <p className="section__subtitle">Ми завжди з вами на зв'язку!</p>
+        <p className="section__subtitle">
+          Маєте фото чи відео з нашого дня? Надішліть їх нам — будемо щасливі!
+        </p>
 
         <div className="contacts__grid">
           {people.map((p, idx) => (
